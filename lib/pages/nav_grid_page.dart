@@ -38,6 +38,9 @@ class _NavGridPageState extends State<NavGridPage> {
     File gridFile =
         widget.fs.file(join(widget.deployDirectory.path, 'navgrid.json'));
     gridFile.exists().then((value) async {
+      // The page can close before the check finishes (CodeRunner unmounts
+      // PathPlanner when its pane is hidden); setState would then throw.
+      if (!mounted) return;
       if (value) {
         String fileContent = gridFile.readAsStringSync();
         Map<String, dynamic> json = jsonDecode(fileContent);
