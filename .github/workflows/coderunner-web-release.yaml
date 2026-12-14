@@ -7,8 +7,14 @@ name: CodeRunner Web Release
 #
 # Triggered by pushing a web-v* tag. The prefix is deliberate: syncing
 # upstream's v20XX.Y.Z tags into this fork must not cut a web release.
-# workflow_dispatch builds and uploads a workflow artifact without touching
-# releases, for testing the pipeline.
+# workflow_dispatch on a branch builds and uploads a workflow artifact
+# without touching releases, for testing the pipeline; dispatched on a web-v*
+# tag it publishes that tag's release like a tag push.
+#
+# This repo is a GitHub fork: tag pushes start this workflow only once
+# "I understand my workflows, go ahead and enable them" has been clicked on
+# the Actions tab. Until then, dispatch it on the tag instead:
+#   gh workflow run coderunner-web-release.yaml --ref web-vX
 
 on:
   push:
